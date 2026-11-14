@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,7 +24,8 @@ public class Equipement {
     String libelle ;
 
 
-    @ManyToMany(mappedBy = "equipements",fetch =FetchType.LAZY )
+    @JsonIgnore
+    @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
     List<Vehicule> vehicules = new ArrayList<>();
 
 }

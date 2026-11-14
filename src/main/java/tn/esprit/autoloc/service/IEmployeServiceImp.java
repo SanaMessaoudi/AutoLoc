@@ -1,9 +1,13 @@
+
 package tn.esprit.autoloc.service;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.repository.EmployeRepository;
+import tn.esprit.autoloc.repository.AgenceRepository;
 
 import java.util.List;
 
@@ -12,6 +16,7 @@ import java.util.List;
 public class IEmployeServiceImp implements IEmployeService {
 
     private final EmployeRepository employeRepository;
+    private final AgenceRepository agenceRepository;
 
     @Override
     public Employe ajouterEmploye(Employe employe) {
@@ -36,6 +41,28 @@ public class IEmployeServiceImp implements IEmployeService {
     @Override
     public void supprimerEmploye(Long id) {
         employeRepository.deleteById(id);
+    }
 
+    // Désaffecter un employé
+    @Override
+    @Transactional
+    public Employe desaffecterEmploye(Long idEmploye) {
+        Employe employe = employeRepository.findById(idEmploye).get();
+
+        employe.setAgence(null);
+
+        return employeRepository.save(employe);
+    }
+
+    // Affecter un employé à une agence
+    @Override
+    @Transactional
+    public Employe affecterEmploye(Long idEmploye, Long idAgence) {
+        Employe employe = employeRepository.findById(idEmploye).get();
+        Agence agence = agenceRepository.findById(idAgence).get();
+
+        employe.setAgence(agence);
+
+        return employeRepository.save(employe);
     }
 }

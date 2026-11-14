@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Vehicule;
@@ -41,5 +42,19 @@ public class VehiculeController {
     public Vehicule getVehiculeById(@PathVariable Long id)
     {
         return vehiculeService.afficherVehiculeById(id);
+    }
+
+    // Scénario 3 : affecter un équipement à un véhicule (au départ)
+    @Operation(summary = "affecter un équipement à un véhicule")
+    @PutMapping("/affecterEquipement/{idVehicule}/{idEquipement}")
+    public Vehicule affecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.affecterEquipement(idVehicule, idEquipement);
+    }
+
+    // Scénario 3 : désaffecter un équipement d'un véhicule (au retour)
+    @Operation(summary = "désaffecter un équipement d'un véhicule")
+    @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
+    public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
     }
 }

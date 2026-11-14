@@ -1,20 +1,21 @@
 package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.AgenceRepository;
+import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.util.List;
 
 @Service
 @AllArgsConstructor
+public class IAgenceServiceImp implements IAgenceService {
 
-public class IAgenceServiceImp implements IAgenceService{
-   /* @Autowired
-    private AgenceRepository agenceRepository;*/
     private final AgenceRepository agenceRepository;
+    private final VehiculeRepository vehiculeRepository;
 
     @Override
     public Agence ajouterAgence(Agence agence) {
@@ -38,7 +39,23 @@ public class IAgenceServiceImp implements IAgenceService{
 
     @Override
     public void supprimerAgence(Long idAgence) {
-         agenceRepository.deleteById(idAgence);
+        agenceRepository.deleteById(idAgence);
+    }
 
+    // Scénario 2 : nouvelle agence + deux véhicules
+    @Override
+    @Transactional
+    public Agence ajouterAgenceEtAffecterVehicules(Agence agence, List<Vehicule> vehicules) {
+
+        // 1. Enregistrer l'agence
+        Agence agenceSauvegardee = agenceRepository.save(agence);
+
+        // 2. Affecter chaque véhicule à l'agence puis l'enregistrer
+        for (Vehicule v : vehicules) {
+            v.setAgence(agenceSauvegardee);
+            vehiculeRepository.save(v);
+        }
+
+        return agenceSauvegardee;
     }
 }

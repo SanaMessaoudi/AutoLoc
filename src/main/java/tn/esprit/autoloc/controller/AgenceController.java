@@ -2,6 +2,7 @@ package tn.esprit.autoloc.controller;
 
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
@@ -40,4 +41,12 @@ public class AgenceController {
     public void supprimerAgence(@PathVariable Long idAgence) {
         agenceService.supprimerAgence(idAgence);
     }
+
+    // Scénario 2 : nouvelle agence + deux véhicules
+    @PostMapping("/ajouterAgenceEtAffecterVehicules")
+    public Agence ajouterAgenceEtAffecterVehicules(@RequestBody AgenceVehiculesRequest request) {
+        return agenceService.ajouterAgenceEtAffecterVehicules(request.agence(), request.vehicules());
+    }
+
+    public record AgenceVehiculesRequest(Agence agence, List<Vehicule> vehicules) { }
 }
