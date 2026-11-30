@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.service;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -14,9 +14,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-@Service
-@AllArgsConstructor
 @Slf4j
+@Service
+@RequiredArgsConstructor
 public class IAgenceServiceImp implements IAgenceService {
 
     private final AgenceRepository agenceRepository;
@@ -62,6 +62,16 @@ public class IAgenceServiceImp implements IAgenceService {
         }
 
         return agenceSauvegardee;
+    }
+
+    @Override
+    public List<Agence> parVille(String ville) {            // 4
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> nomFinitPar(String chaine) {        // 7
+        return agenceRepository.findByNomEndingWith(chaine);
     }
 
     // Question 2 : s'exécute 2 minutes après la fin de chaque exécution

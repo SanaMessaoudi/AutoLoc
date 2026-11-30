@@ -48,5 +48,17 @@ public class AgenceController {
         return agenceService.ajouterAgenceEtAffecterVehicules(request.agence(), request.vehicules());
     }
 
+    // 4 : agences situées dans une ville donnée
+    @GetMapping("/parVille")
+    public List<Agence> parVille(@RequestParam("ville") String ville) {
+        return agenceService.parVille(ville);
+    }
+
+    // 7 : agences dont le nom se termine par une chaîne
+    @GetMapping("/nomFinitPar")
+    public List<Agence> nomFinitPar(@RequestParam("chaine") String chaine) {
+        return agenceService.nomFinitPar(chaine);
+    }
+
     public record AgenceVehiculesRequest(Agence agence, List<Vehicule> vehicules) { }
 }

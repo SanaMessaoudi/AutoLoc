@@ -1,11 +1,12 @@
 package tn.esprit.autoloc.controller;
 
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -13,7 +14,6 @@ import java.util.List;
 @RequestMapping("/maintenance")
 public class MaintenanceController {
 
-    @Qualifier("IMaintenanceServiceImp")
     private final IMaintenanceService maintenanceService;
 
     @PostMapping("/ajouterMaintenance")
@@ -39,5 +39,13 @@ public class MaintenanceController {
     @GetMapping("/afficherMaintenanceById/{id}")
     public Maintenance getMaintenanceById(@PathVariable Long id) {
         return maintenanceService.afficherMaintenanceById(id);
+    }
+
+    // 16 : maintenances dont la date de fin est comprise entre debut et fin
+    @GetMapping("/finEntre")
+    public List<Maintenance> finEntre(
+            @RequestParam("debut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam("fin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.finEntre(debut, fin);
     }
 }
